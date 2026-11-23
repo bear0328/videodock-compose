@@ -90,8 +90,7 @@ name is in that directory.
 | `CDN_PROXY` | follows `PAGE_PROXY` | Proxy for 91 CDN video streams — often much faster than direct. Set to `""` to force direct |
 | `YTDP_PROXY` | follows `PAGE_PROXY` | Proxy for the yt-dlp engine (YouTube, Bilibili, …) |
 | `YTDP_COOKIES` | *(empty)* | Netscape `cookies.txt` path — optional alternative to the in-app cookie fields |
-| `VD_EMBY_URL` | *(empty)* | Emby base URL. Empty disables Emby playback and keeps local files |
-| `VD_EMBY_STREAM_URL` | *(empty, uses `VD_EMBY_URL`)* | Proxy that 302s `/Videos/{id}/stream` after PlaybackInfo. The media source id is not the item id. No redirect keeps VOD HLS |
+| `VD_EMBY_URL` | *(empty)* | Single Emby address for the library, posters, HLS and cloud direct links. Empty disables Emby playback and keeps local files |
 | `VD_EMBY_KEY` | *(empty)* | Emby API key. Put it in the compose directory `.env`, not in `compose.yaml` |
 | `VD_EMBY_USER_ID` | *(empty)* | Emby user id. Empty selects an administrator |
 | `VD_EMBY_STRM_PREFIX` | `/strm/happy/91/` | Container path of the read-only strm mount. It must match the Emby item path. Only `.strm` names in this directory match the adult library |
@@ -103,7 +102,8 @@ name is in that directory.
 - **YouTube**: public videos work anonymously; age-gated / members-only need a logged-in cookie.
 - **Bilibili**: member-only / high-quality streams need `SESSDATA` in the exported cookies.
 - **Douyin**: a valid login cookie is recommended for public and private videos because it
-  restores the mobile share page's server-rendered data. The default image has no Playwright fallback.
+  restores the mobile share page's server-rendered data. If SSR is unavailable, a pure-Python
+  signed detail API provides the fallback; Playwright and Chromium are not required.
 - **Xiaohongshu**: public notes need no cookies; the setting is only for private notes.
 
 The in-app **Verify** button checks each site from the container and reports
@@ -126,7 +126,7 @@ For Bilibili, `SESSDATA` is the key token — without it you only get guest-leve
 2. Downloads queue in the background with live progress & speed; finished videos appear
    in the library automatically (already classified into the right mount)
 3. Click a card to play — direct HTTP Range streaming, seekable, no transcoding
-4. Library: adult / general tabs, title search, rename (media + metadata moved together),
+4. Library: adult / general / Emby tabs, title search, rename (media + metadata moved together),
    delete
 5. Proxy, cookies and the 91 channel (CN/EN/AI/…) are managed on the Settings page —
    changes apply instantly, no restart

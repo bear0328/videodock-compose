@@ -87,8 +87,7 @@ environment:
 | `CDN_PROXY` | 跟随 `PAGE_PROXY` | 91 CDN 视频流代理——通常远快于直连;设 `""` 强制直连 |
 | `YTDP_PROXY` | 跟随 `PAGE_PROXY` | yt-dlp 引擎(YouTube、B 站…)的代理 |
 | `YTDP_COOKIES` | *(空)* | Netscape `cookies.txt` 路径——应用内 Cookie 字段的可选替代 |
-| `VD_EMBY_URL` | *(空)* | Emby 地址。留空则关闭 Emby 播放,继续播本地文件 |
-| `VD_EMBY_STREAM_URL` | *(空，跟随 `VD_EMBY_URL`)* | 对 `/Videos/{id}/stream` 返回 302 的代理。媒体源 Id 来自 PlaybackInfo，不是条目 Id。没有 302 时仍走点播 HLS |
+| `VD_EMBY_URL` | *(空)* | 唯一 Emby 地址，同时用于媒体库、海报、HLS 与云端直链。留空则关闭 Emby 播放,继续播本地文件 |
 | `VD_EMBY_KEY` | *(空)* | Emby API 密钥。写在 compose 目录的 `.env`,不要写进 `compose.yaml` |
 | `VD_EMBY_USER_ID` | *(空)* | Emby 用户 Id。留空时自动选管理员 |
 | `VD_EMBY_STRM_PREFIX` | `/strm/happy/91/` | 只读 strm 挂载的容器内路径，必须与 Emby 条目路径一致。只认这个目录里的 `.strm` 文件名 |
@@ -99,7 +98,7 @@ environment:
 - **YouTube**:公开视频匿名可下;年龄限制 / 会员内容需登录 Cookie。
 - **B 站**:会员 / 高清源需要导出 Cookie 中的 `SESSDATA`。
 - **抖音**:公开与私密视频都建议配置有效登录 Cookie,它能恢复移动版分享页的服务端渲染数据;
-  默认镜像不含 Playwright 回退。
+  SSR 不可用时自动回退到纯 Python 签名详情 API，无需 Playwright 或 Chromium。
 - **小红书**:公开笔记无需 Cookie,设置项仅用于私密笔记。
 
 界面 **验证** 按钮会从容器实际访问各站点,返回 *有效 / 无效*,粘完即可确认,不用等
@@ -121,7 +120,7 @@ B 站最关键的 token 是 `SESSDATA`;没有它只能拿到游客权限。
 1. 打开 `http://<IP>:8620`,粘贴链接(91porn、YouTube、B 站…),回车开始下载
 2. 后台队列下载,实时进度与速度;完成后自动出现在对应媒体库(已分类)
 3. 点卡片即播——HTTP Range 直出、进度条可拖、无转码
-4. 媒体库:成人 / 通用双 Tab、标题搜索、改名(媒体 + 元数据一起迁移)、删除
+4. 媒体库:成人 / 通用 / emby库 Tab、标题搜索、改名(媒体 + 元数据一起迁移)、删除
 5. 代理、Cookie、91 频道(CN/EN/AI…)都在设置页管理——即时生效,无需重启
 
 ## 更新

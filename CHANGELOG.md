@@ -6,6 +6,13 @@ Version numbers track the sibling app repo in lockstep. Entries here cover deplo
 release does not touch the deployment preset, the version still bumps to stay aligned but
 there is no separate entry.
 
+## [2.15.0] — 2026-11-23
+
+### Changed
+
+- **Synced to app v2.15.0** — Adds the web-configured Emby library with folder browsing and direct/HLS playback, moves the runtime to Alpine with shared-library FFmpeg/ffprobe, and removes the Playwright/Chromium build path. The compressed transfer image is about 49% smaller.
+- Removed the obsolete `VD_EMBY_STREAM_URL` preset line: the single `VD_EMBY_URL` now covers the library, posters, HLS and cloud direct links. Existing media and appdata mounts need no change.
+
 ## [2.14.13] — 2026-11-09
 
 ### Changed
