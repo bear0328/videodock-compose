@@ -6,6 +6,12 @@ Version numbers track the sibling app repo in lockstep. Entries here cover deplo
 release does not touch the deployment preset, the version still bumps to stay aligned but
 there is no separate entry.
 
+## [2.15.1] — 2026-11-28
+
+### Changed
+
+- **Synced to app v2.15.1** — fixes duplicate download directories (91porn title fallback and same-identity directory reuse). `compose.yaml` needs no change.
+
 ## [2.15.0] — 2026-11-23
 
 ### Changed
