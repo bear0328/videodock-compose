@@ -6,6 +6,12 @@ Version numbers track the sibling app repo in lockstep. Entries here cover deplo
 release does not touch the deployment preset, the version still bumps to stay aligned but
 there is no separate entry.
 
+## [2.15.2] — 2026-11-28
+
+### Changed
+
+- **Synced to app v2.15.2** — mobile player controls now sit under the video frame instead of dropping to the screen bottom in the fullscreen fallback. `compose.yaml` needs no change.
+
 ## [2.15.1] — 2026-11-28
 
 ### Changed
