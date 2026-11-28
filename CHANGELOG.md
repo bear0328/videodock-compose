@@ -6,6 +6,12 @@ Version numbers track the sibling app repo in lockstep. Entries here cover deplo
 release does not touch the deployment preset, the version still bumps to stay aligned but
 there is no separate entry.
 
+## [2.15.3] — 2026-11-28
+
+### Changed
+
+- **Synced to app v2.15.3** — mobile playback now prefers the browser's native fullscreen and falls back to a clean in-page player when refused. `compose.yaml` needs no change.
+
 ## [2.15.2] — 2026-11-28
 
 ### Changed
