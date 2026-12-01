@@ -6,6 +6,12 @@ Version numbers track the sibling app repo in lockstep. Entries here cover deplo
 release does not touch the deployment preset, the version still bumps to stay aligned but
 there is no separate entry.
 
+## [2.15.5] — 2026-12-02
+
+### Changed
+
+- **Synced to app v2.15.5** — desktop playback now uses only the browser's native player, and cloud direct links are probed so non-MP4 sources fall back to HLS. `compose.yaml` needs no change.
+
 ## [2.15.4] — 2026-12-01
 
 ### Changed
