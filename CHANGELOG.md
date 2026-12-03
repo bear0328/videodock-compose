@@ -6,6 +6,12 @@ Version numbers track the sibling app repo in lockstep. Entries here cover deplo
 release does not touch the deployment preset, the version still bumps to stay aligned but
 there is no separate entry.
 
+## [2.15.6] — 2026-12-04
+
+### Changed
+
+- **Synced to app v2.15.6** — cancelling a download now stops immediately instead of running its remaining retry rounds, a worker crash can no longer starve the download pool, task APIs no longer block on a slow Emby, and stalled transfers / CDN range rejections are retried again. The yt-dlp fallback path gains 4-way fragment concurrency and the UI polls adaptively when idle. `compose.yaml` needs no change.
+
 ## [2.15.5] — 2026-12-02
 
 ### Changed
