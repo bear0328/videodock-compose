@@ -6,6 +6,12 @@ Version numbers track the sibling app repo in lockstep. Entries here cover deplo
 release does not touch the deployment preset, the version still bumps to stay aligned but
 there is no separate entry.
 
+## [2.17.0] — 2026-12-05
+
+### Changed
+
+- **Synced to app v2.17.0** — the interface was rebuilt on a small set of design tokens, phone touch targets are at least 44px, emoji icons were replaced with SVG, video cards carry less text, the grid shows a skeleton while loading, the light theme has higher contrast, and text responses are compressed. This release also contains the playback changes that v2.16.0's notes described but whose tag did not include (on-the-fly transcoding for files a phone cannot decode, Emby quality tiers, cacheable HLS segments). `compose.yaml` needs no change.
+
 ## [2.16.0] — 2026-12-04
 
 ### Changed
