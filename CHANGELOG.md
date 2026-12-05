@@ -6,6 +6,12 @@ Version numbers track the sibling app repo in lockstep. Entries here cover deplo
 release does not touch the deployment preset, the version still bumps to stay aligned but
 there is no separate entry.
 
+## [2.17.4] — 2026-12-06
+
+### Changed
+
+- **Synced to app v2.17.4** — settings-page security hardening: the settings API no longer returns the login password in the clear, changing it requires the current one, empty passwords are rejected instead of silently falling back to the default, repeated failed logins are rate limited, and masked secrets can no longer overwrite the real ones. Plus phone usability fixes (44px password fields, dropdowns no longer pushing buttons to the next line) and light-theme readability. `compose.yaml` needs no change.
+
 ## [2.17.3] — 2026-12-05
 
 ### Changed
