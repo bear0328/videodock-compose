@@ -6,6 +6,12 @@ Version numbers track the sibling app repo in lockstep. Entries here cover deplo
 release does not touch the deployment preset, the version still bumps to stay aligned but
 there is no separate entry.
 
+## [2.17.3] — 2026-12-05
+
+### Changed
+
+- **Synced to app v2.17.3** — the shell scripts are now checked with `shellcheck` in CI (fixing four warnings in `deploy-test.sh`, one of which was a missing `cd` failure guard), the Chinese README gained the supported-sites keyword line, and the project skills were brought back in line with the scripts. No image change: every layer is identical to v2.17.2. `compose.yaml` needs no change.
+
 ## [2.17.2] — 2026-12-05
 
 ### Changed
