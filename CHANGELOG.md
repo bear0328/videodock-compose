@@ -6,6 +6,12 @@ Version numbers track the sibling app repo in lockstep. Entries here cover deplo
 release does not touch the deployment preset, the version still bumps to stay aligned but
 there is no separate entry.
 
+## [2.18.0] — 2026-12-06
+
+### Changed
+
+- **Synced to app v2.18.0** — a UI overhaul: the phone first screen now shows videos (the download box collapses to one line, the failure history starts collapsed, the site chips scroll in one row and the logo moved into the top bar), the whole interface now uses one design language (sidebar navigation is no longer a stack of blocks, the login page uses the app's own tokens and supports the light theme), the settings page lines up, the pagination offers clickable page numbers, download failures report a short Chinese reason instead of raw yt-dlp errors, and a missing theme toggle in the top bar is back. `compose.yaml` needs no change.
+
 ## [2.17.4] — 2026-12-06
 
 ### Changed
