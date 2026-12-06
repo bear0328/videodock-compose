@@ -6,6 +6,12 @@ Version numbers track the sibling app repo in lockstep. Entries here cover deplo
 release does not touch the deployment preset, the version still bumps to stay aligned but
 there is no separate entry.
 
+## [2.19.0] — 2026-12-06
+
+### Changed
+
+- **Synced to app v2.19.0** — on a phone, the first tap on a censored cover now reveals it instead of starting the video: the blur clears right where the card sits, a "tap again to play" pill and a small "re-censor" button appear, and only a second tap starts playback. Tapping elsewhere re-censors the cover, so never more than one is exposed at a time; the desktop is unchanged. The UI self-check also no longer reports success after it has crashed. `compose.yaml` needs no change.
+
 ## [2.18.0] — 2026-12-06
 
 ### Changed
