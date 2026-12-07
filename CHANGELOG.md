@@ -6,6 +6,14 @@ Version numbers track the sibling app repo in lockstep. Entries here cover deplo
 release does not touch the deployment preset, the version still bumps to stay aligned but
 there is no separate entry.
 
+## [2.20.0] — 2026-12-07
+
+### Changed
+
+- **Log rotation and a memory cap in `compose.yaml`** — Docker's default `json-file` driver never rotates, so `docker logs` could eventually fill Unraid's small `/boot` flash drive. Logs are now capped at 50 MB × 3 files, and the container is limited to 6 GB of memory (with a 512 MB reservation), leaving enough headroom for a 1080p ffmpeg transcode while protecting the rest of the NAS.
+
+- **Synced to app v2.20.0** — a security and performance pass: the Emby proxy now validates item ids and path components, state-changing requests get a same-origin check, signed tokens are scrubbed from logs, and subscription errors can no longer inject HTML. The library gained server-side search, an unauthenticated `/healthz` probe wired into a Docker `HEALTHCHECK`, and a `:rollback` image plus `--rollback` mode for deploys. Task writes are asynchronous, directory scans are cached, hls.js loads on demand, and media streams use a dedicated thread pool. CI now builds the image and smoke-tests the container.
+
 ## [2.19.0] — 2026-12-06
 
 ### Changed

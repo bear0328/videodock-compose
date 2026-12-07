@@ -42,3 +42,20 @@ services:
       - VD_EMBY_USER_ID=${VD_EMBY_USER_ID:-}
       - VD_EMBY_STRM_PREFIX=${VD_EMBY_STRM_PREFIX:-/strm/happy/91/}
     restart: unless-stopped
+    # 日志轮转：默认 json-file 不轮转，docker logs 能把闪存写满
+    # （Unraid 的 /boot 只有几百 MB）。50MB × 3 份。
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "3"
+    # 资源上限：防止一次并发下载 + 转码把宿主机内存吃光。
+    # 6G 上限给 ffmpeg 转码留足余量（1080p 转码峰值约 1~2G），
+    # NAS 本机 31G，剩下的留给其它容器与缓存。
+    deploy:
+      resources:
+        limits:
+          memory: 6G
+        reservations:
+          memory: 512M
+
