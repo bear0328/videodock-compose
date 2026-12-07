@@ -6,6 +6,12 @@ Version numbers track the sibling app repo in lockstep. Entries here cover deplo
 release does not touch the deployment preset, the version still bumps to stay aligned but
 there is no separate entry.
 
+## [2.21.0] — 2026-12-07
+
+### Changed
+
+- **Synced to app v2.21.0** — transcodes are now capped: at most two ffmpeg remux streams run at once (`VD_REMUX_CONCURRENCY`, default 2) and further requests get a fast `503` instead of queueing behind a multi-minute transcode, so a few transcodes can no longer starve ordinary playback or pin the NAS. The login cookie is marked `Secure` when the request arrives over HTTPS — directly or via `X-Forwarded-Proto: https`, with `VD_COOKIE_SECURE=1/0` to force it — while plain HTTP on the LAN keeps working. The UI gained a manual refresh button in the top bar and an offline banner that re-fetches automatically once the network returns. Both new environment variables are optional; `compose.yaml` needs no change.
+
 ## [2.20.0] — 2026-12-07
 
 ### Changed
